@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Portfolio - Star Wars Theme</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Introduction Page -->
+    <div id="intro-page" class="intro-page">
+        <div class="intro-content">
+            <h1 class="intro-name">Noah Watase</h1>
+            <p class="intro-subtitle">Start</p>
+        </div>
+    </div>
+
+    <!-- Main Portfolio Page -->
+    <div id="main-page" class="main-page hidden">
+        <!-- Enterprise Interior Background -->
+        <div class="enterprise-interior"></div>
+
+        <!-- Main View - Shows all screens -->
+        <div id="main-view" class="view active">
+            <!-- Resume Screen -->
+            <div class="holographic-screen resume-screen">
+                <div class="screen-frame">
+                    <div class="screen-content resume-content">
+                        <h1 class="resume-name">Noah Watase</h1>
+                        <h2 class="resume-title">Electrical and Computer Engineer</h2>
+                        
+                        <div class="resume-details">
+                            <div class="resume-section-item">
+                                <h3>Experience</h3>
+                                <div class="experience-item">
+                                    <h4>Senior Developer *totally true</h4>
+                                    <p class="company">Tech Company Inc.</p>
+                                    <p class="date">2020 - Present</p>
+                                    <p class="description">Led development of multiple web applications using modern frameworks.</p>
+                                </div>
+                                <div class="experience-item">
+                                    <h4>Software Engineer *totally true</h4>
+                                    <p class="company">Startup Co.</p>
+                                    <p class="date">2018 - 2020</p>
+                                    <p class="description">Developed and maintained frontend and backend systems.</p>
+                                </div>
+                            </div>
+
+                            <div class="resume-section-item">
+                                <h3>Education</h3>
+                                <div class="education-item">
+                                    <h4>Bachelor of Science in Computer Science *totally true</h4>
+                                    <p class="institution">University Name</p>
+                                    <p class="date">2014 - 2018</p>
+                                </div>
+                            </div>
+
+                            <div class="resume-section-item">
+                                <h3>Skills</h3>
+                                <div class="skills-grid">
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">React</span>
+                                    <span class="skill-tag">Node.js</span>
+                                    <span class="skill-tag">Python</span>
+                                    <span class="skill-tag">HTML/CSS</span>
+                                    <span class="skill-tag">TypeScript</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button class="nav-btn about-btn left-nav" data-view="about">
+                <span>About Me</span>
+            </button>
+            <button class="nav-btn portfolio-btn right-nav" data-view="portfolio">
+                <span>Project Portfolio</span>
+            </button>
+        </div>
+
+        <!-- About Me View -->
+        <div id="about-view" class="view">
+            <button class="back-btn" data-view="main">← Back</button>
+            <div class="holographic-screen about-screen">
+                <div class="screen-frame">
+                    <div class="screen-content panel-content">
+                        <h2>About Me</h2>
+                        <div class="about-content">
+                            <div class="about-image-placeholder">
+                                <div class="placeholder-circle"></div>
+                            </div>
+                            <p class="about-text">
+                                I'm a passionate full-stack developer with a love for creating beautiful, 
+                                functional web applications. With years of experience in modern web technologies, 
+                                I specialize in building responsive, user-friendly interfaces and robust backend systems. *totally true
+                            </p>
+                            <p class="about-text">
+                                When I'm not coding, I enjoy exploring new technologies, contributing to open-source 
+                                projects, and sharing knowledge with the developer community. I believe in writing 
+                                clean, maintainable code and always strive to learn and grow. *totally true
+                            </p>
+                            <div class="contact-info">
+                                <h3>Contact</h3>
+                                <p>📧 your.email@example.com</p>
+                                <p>🔗 linkedin.com/in/yourprofile</p>
+                                <p>💼 github.com/yourusername</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio View -->
+        <div id="portfolio-view" class="view">
+            <button class="back-btn" data-view="main">← Back</button>
+            <div class="holographic-screen portfolio-screen">
+                <div class="screen-frame">
+                    <div class="screen-content panel-content">
+                        <h2>Project Portfolio</h2>
+                        <div class="projects-grid" id="projects-grid">
+                            <!-- Projects will be dynamically generated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- Modal content will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

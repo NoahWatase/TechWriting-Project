@@ -1,0 +1,906 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Star Trek Holographic Colors */
+    --hologram-blue: #00d4ff;
+    --hologram-cyan: #00ffff;
+    --hologram-teal: #00b8d4;
+    --hologram-dark: #001a33;
+    --hologram-darker: #000d1a;
+    --hologram-bg: rgba(0, 52, 102, 0.15);
+    --hologram-border: rgba(0, 212, 255, 0.5);
+    --hologram-glow: rgba(0, 212, 255, 0.4);
+    --text-primary: #b3e5fc;
+    --text-secondary: #81d4fa;
+    --text-accent: #00d4ff;
+    --enterprise-beige: #d4c5a9;
+    --enterprise-tan: #b8a082;
+    --enterprise-dark: #2a2418;
+}
+
+body {
+    font-family: 'Orbitron', 'Courier New', monospace;
+    background: #2a2a2a;
+    color: var(--text-primary);
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Introduction Page - Starship Interface */
+.intro-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: url('starfield.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: pointer;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    overflow: hidden;
+}
+
+.intro-page::before {
+    display: none;
+}
+
+@keyframes scanlines {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(10px); }
+}
+
+.intro-page.fade-out {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
+.intro-content {
+    text-align: center;
+    animation: fadeInUp 1s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.intro-name {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--hologram-cyan);
+    text-shadow: 
+        0 0 5px var(--hologram-cyan),
+        0 0 10px var(--hologram-cyan);
+    animation: hologramGlow 2s ease-in-out infinite alternate;
+    letter-spacing: 0.1em;
+    font-family: 'Orbitron', monospace;
+}
+
+.intro-subtitle {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    animation: pulse 2s ease-in-out infinite;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 300;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hologramGlow {
+    from {
+        text-shadow: 
+            0 0 5px var(--hologram-cyan),
+            0 0 10px var(--hologram-cyan);
+    }
+    to {
+        text-shadow: 
+            0 0 8px var(--hologram-cyan),
+            0 0 15px var(--hologram-cyan);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Main Page */
+.main-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Enterprise Interior Background - ISD Bridge Image */
+.enterprise-interior {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('ISD_bridge.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+    overflow: hidden;
+}
+
+
+/* View System */
+.view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.view.active {
+    display: flex;
+}
+
+/* Holographic Screen */
+.holographic-screen {
+    position: relative;
+    z-index: 20;
+}
+
+.screen-frame {
+    background: var(--hologram-bg);
+    backdrop-filter: blur(5px);
+    border: 3px solid var(--hologram-border);
+    box-shadow: 
+        0 0 30px var(--hologram-glow),
+        inset 0 0 30px rgba(0, 212, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.screen-frame::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+/* Remove scan lines from resume screen */
+.resume-screen .screen-frame::before {
+    display: none;
+}
+
+.screen-frame::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 212, 255, 0.1),
+        transparent
+    );
+    animation: hologramScan 3s infinite;
+}
+
+@keyframes hologramScan {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.screen-content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.resume-screen .screen-content {
+    padding: 1.5rem;
+}
+
+/* Resume Screen - Positioned on Main Viewscreen */
+.resume-screen {
+    position: fixed;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75%;
+    max-width: 90vw;
+    height: 75%;
+    z-index: 5;
+}
+
+.resume-screen .screen-frame {
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 52, 102, 0.15);
+    backdrop-filter: blur(1px);
+    border: 2px solid var(--hologram-border);
+    box-shadow: 
+        0 0 15px var(--hologram-glow),
+        inset 0 0 10px rgba(0, 212, 255, 0.1);
+}
+
+.resume-content h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--hologram-cyan);
+    text-shadow: 
+        0 0 5px var(--hologram-cyan),
+        0 0 10px var(--hologram-cyan);
+    letter-spacing: 0.1em;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+}
+
+.resume-content h2 {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+.resume-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.resume-section-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    color: var(--hologram-cyan);
+    border-bottom: 2px solid var(--hologram-border);
+    padding-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    text-shadow: 0 0 10px var(--hologram-glow);
+}
+
+.experience-item,
+.education-item {
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    background: rgba(0, 26, 51, 0.5);
+    border-left: 3px solid var(--hologram-cyan);
+    box-shadow: 
+        0 0 10px rgba(0, 212, 255, 0.2),
+        inset 0 0 10px rgba(0, 212, 255, 0.05);
+}
+
+.experience-item h4,
+.education-item h4 {
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.company,
+.institution {
+    color: var(--hologram-cyan);
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+    text-shadow: 0 0 5px var(--hologram-glow);
+}
+
+.date {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem;
+    font-family: 'Courier New', monospace;
+}
+
+.description {
+    color: var(--text-secondary);
+    line-height: 1.5;
+    font-size: 0.85rem;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.skill-tag {
+    background: rgba(0, 212, 255, 0.2);
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--hologram-border);
+    color: var(--hologram-cyan);
+    box-shadow: 0 0 10px var(--hologram-glow);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.75rem;
+}
+
+/* Navigation Buttons - Left and Right Sides - Horizontal */
+.nav-btn {
+    position: fixed;
+    top: 50%;
+    background: rgba(0, 26, 51, 0.85);
+    border: 2px solid var(--hologram-border);
+    color: var(--hologram-cyan);
+    padding: 0.5rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 
+        0 0 15px var(--hologram-glow),
+        inset 0 0 10px rgba(0, 212, 255, 0.15);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'Orbitron', monospace;
+    z-index: 100;
+    overflow: hidden;
+    transform: rotate(-90deg);
+    white-space: nowrap;
+}
+
+.nav-btn.left-nav {
+    left: 1rem;
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+.nav-btn.left-nav:hover {
+    transform: translateY(-50%) rotate(-90deg) scale(1.1);
+}
+
+.nav-btn.right-nav {
+    right: 1rem;
+    transform: translateY(-50%) rotate(90deg);
+}
+
+.nav-btn.right-nav:hover {
+    transform: translateY(-50%) rotate(90deg) scale(1.1);
+}
+
+/* Hide buttons in non-main views */
+#about-view .nav-btn,
+#portfolio-view .nav-btn {
+    display: none;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(0, 212, 255, 0.3),
+        transparent
+    );
+    transition: top 0.5s;
+}
+
+.nav-btn:hover::before {
+    top: 100%;
+}
+
+.nav-btn:hover {
+    box-shadow: 
+        0 0 30px var(--hologram-glow),
+        inset 0 0 20px rgba(0, 212, 255, 0.25);
+    border-color: var(--hologram-cyan);
+    background: rgba(0, 52, 102, 0.9);
+}
+
+.nav-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+/* About and Portfolio Screens - Full Screen */
+.about-screen,
+.portfolio-screen {
+    width: 90%;
+    max-width: 1000px;
+    height: 85vh;
+}
+
+.about-screen .screen-frame,
+.portfolio-screen .screen-frame {
+    width: 100%;
+    height: 100%;
+}
+
+/* Back Button */
+.back-btn {
+    position: fixed;
+    top: 2rem;
+    left: 2rem;
+    background: rgba(0, 26, 51, 0.8);
+    border: 2px solid var(--hologram-border);
+    color: var(--hologram-cyan);
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 
+        0 0 15px var(--hologram-glow),
+        inset 0 0 10px rgba(0, 212, 255, 0.1);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Orbitron', monospace;
+    z-index: 30;
+}
+
+.back-btn:hover {
+    box-shadow: 
+        0 0 25px var(--hologram-glow),
+        inset 0 0 15px rgba(0, 212, 255, 0.2);
+    border-color: var(--hologram-cyan);
+    transform: translateX(-5px);
+}
+
+/* Panel Content */
+.panel-content h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--hologram-cyan);
+    text-shadow: 
+        0 0 10px var(--hologram-cyan),
+        0 0 20px var(--hologram-blue);
+    border-bottom: 2px solid var(--hologram-border);
+    padding-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Orbitron', monospace;
+}
+
+/* About Me Content */
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.about-image-placeholder {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.placeholder-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--hologram-cyan) 0%, var(--hologram-teal) 100%);
+    box-shadow: 
+        0 0 30px var(--hologram-glow),
+        inset 0 0 30px rgba(0, 212, 255, 0.3);
+    border: 3px solid var(--hologram-border);
+    animation: hologramPulse 3s ease-in-out infinite;
+}
+
+@keyframes hologramPulse {
+    0%, 100% {
+        box-shadow: 
+            0 0 30px var(--hologram-glow),
+            inset 0 0 30px rgba(0, 212, 255, 0.3);
+    }
+    50% {
+        box-shadow: 
+            0 0 50px var(--hologram-glow),
+            inset 0 0 40px rgba(0, 212, 255, 0.5);
+    }
+}
+
+.about-text {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.contact-info {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: rgba(0, 26, 51, 0.5);
+    border-left: 4px solid var(--hologram-cyan);
+    box-shadow: 
+        0 0 10px rgba(0, 212, 255, 0.2),
+        inset 0 0 10px rgba(0, 212, 255, 0.05);
+}
+
+.contact-info h3 {
+    color: var(--hologram-cyan);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px var(--hologram-glow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.contact-info p {
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/* Projects Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.project-card {
+    background: rgba(0, 26, 51, 0.5);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid var(--hologram-border);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+    position: relative;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 212, 255, 0.2),
+        transparent
+    );
+    transition: left 0.5s;
+}
+
+.project-card:hover::before {
+    left: 100%;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 0 30px var(--hologram-glow),
+        inset 0 0 20px rgba(0, 212, 255, 0.1);
+    border-color: var(--hologram-cyan);
+}
+
+.project-image {
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3) 0%, rgba(0, 184, 212, 0.3) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--hologram-cyan);
+    font-size: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid var(--hologram-border);
+}
+
+.project-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(0, 212, 255, 0.1) 10px,
+            rgba(0, 212, 255, 0.1) 20px
+        );
+}
+
+.project-info {
+    padding: 1rem;
+}
+
+.project-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--hologram-cyan);
+    text-shadow: 0 0 10px var(--hologram-glow);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.project-info p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+}
+
+.project-tag {
+    background: rgba(0, 212, 255, 0.2);
+    padding: 0.25rem 0.6rem;
+    font-size: 0.7rem;
+    color: var(--hologram-cyan);
+    border: 1px solid var(--hologram-border);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Modal - Holographic Display */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 5, 16, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: var(--hologram-bg);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    max-width: 800px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    border: 3px solid var(--hologram-border);
+    box-shadow: 
+        0 0 40px var(--hologram-glow),
+        inset 0 0 30px rgba(0, 212, 255, 0.1);
+    animation: slideUp 0.3s ease;
+}
+
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 212, 255, 0.05) 2px,
+            rgba(0, 212, 255, 0.05) 4px
+        );
+    pointer-events: none;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    color: var(--hologram-cyan);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    line-height: 1;
+    text-shadow: 0 0 10px var(--hologram-cyan);
+    z-index: 10;
+}
+
+.close-modal:hover {
+    color: var(--hologram-cyan);
+    text-shadow: 0 0 20px var(--hologram-cyan);
+    transform: scale(1.2);
+}
+
+#modal-body {
+    margin-top: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.modal-image {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3) 0%, rgba(0, 184, 212, 0.3) 100%);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--hologram-cyan);
+    font-size: 4rem;
+    border: 2px solid var(--hologram-border);
+    box-shadow: 0 0 20px var(--hologram-glow);
+}
+
+.modal-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--hologram-cyan);
+    text-shadow: 
+        0 0 10px var(--hologram-cyan),
+        0 0 20px var(--hologram-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Orbitron', monospace;
+}
+
+.modal-description {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.modal-details {
+    background: rgba(0, 26, 51, 0.5);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--hologram-border);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.modal-details h4 {
+    color: var(--hologram-cyan);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px var(--hologram-glow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.modal-details ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.modal-details li {
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.modal-details li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--hologram-cyan);
+    text-shadow: 0 0 5px var(--hologram-cyan);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--hologram-darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--hologram-cyan);
+    box-shadow: 0 0 10px var(--hologram-glow);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--hologram-blue);
+    box-shadow: 0 0 15px var(--hologram-glow);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .intro-name {
+        font-size: 2.5rem;
+    }
+
+    .intro-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .resume-screen {
+        width: 95%;
+    }
+
+    .about-screen,
+    .portfolio-screen {
+        width: 95%;
+        height: 80vh;
+    }
+
+    .screen-navigation {
+        flex-direction: column;
+        gap: 1rem;
+        bottom: 2rem;
+    }
+
+    .nav-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
